@@ -1,0 +1,235 @@
+<div class="shell">
+  <div class="shell__glow shell__glow--one" aria-hidden="true"></div>
+  <div class="shell__glow shell__glow--two" aria-hidden="true"></div>
+  <div class="shell__mesh shell__mesh--one" aria-hidden="true"></div>
+  <div class="shell__mesh shell__mesh--two" aria-hidden="true"></div>
+
+  <ng-container *ngIf="!showPassword && !showWelcome">
+    <section class="hero" aria-label="Presentacion principal">
+      <div class="hero__copy">
+        <p class="eyebrow">Studio boutique de manicure</p>
+        <h1 class="hero__title">Leidy Deluxe</h1>
+        <p class="hero__tagline">
+          Agenda tu ritual de nails con una experiencia mas clara, elegante y rapida, pensada
+          alrededor de tu estilo.
+        </p>
+
+        <div class="hero__actions">
+          <button class="primary-action" type="button" (click)="openForm()">
+            Reservar primera cita
+          </button>
+          <button class="secondary-action" type="button" (click)="openLogin()">
+            Ya soy clienta
+            <span>Ingresar</span>
+          </button>
+        </div>
+
+        <div class="hero__chips" aria-label="Aspectos destacados">
+          <span>Diseno personalizado</span>
+          <span>Atencion delicada</span>
+          <span>Imagen premium</span>
+        </div>
+
+        <div class="hero__editorial">
+          <div class="editorial-card">
+            <span class="editorial-card__number">Atelier 09</span>
+            <p>
+              Cada reserva entra por una experiencia visual suave, femenina y mucho mas elegante.
+            </p>
+          </div>
+          <div class="editorial-line" aria-hidden="true"></div>
+        </div>
+
+        <ul class="hero__highlights" aria-label="Beneficios">
+          <li>Registro guiado en dos pasos</li>
+          <li>Confirmacion segura con contrasena</li>
+          <li>Preferencias de tecnica desde el inicio</li>
+        </ul>
+      </div>
+
+      <aside class="hero__panel" aria-label="Resumen de la experiencia">
+        <div class="brand-mark" aria-hidden="true">
+          <div class="brand-mark__seal">Signature Nails</div>
+          <div class="brand-mark__caption">Beauty crafted with detail</div>
+        </div>
+        <div class="panel-card">
+          <p class="panel-card__label">Experiencia Deluxe</p>
+          <h2>Tu primera reserva empieza con un perfil cuidado.</h2>
+          <p>
+            Completa tus datos, confirma tu acceso y deja lista tu informacion para futuras citas.
+          </p>
+        </div>
+
+        <div class="metrics-card" aria-label="Promesa de marca">
+          <div>
+            <strong>01</strong>
+            <span>Proceso suave y guiado</span>
+          </div>
+          <div>
+            <strong>02</strong>
+            <span>Estetica alineada con tu marca</span>
+          </div>
+        </div>
+
+        <div class="social-strip" aria-label="Redes disponibles">
+          <button class="social-chip" type="button" aria-label="Facebook">
+            <span class="social-chip__icon facebook-icon"></span>
+            <span>Facebook</span>
+          </button>
+          <button class="social-chip" type="button" aria-label="Google">
+            <span class="social-chip__icon google-icon"></span>
+            <span>Google</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="flow" aria-label="Proceso de registro">
+      <article class="flow-card flow-card--steps">
+        <p class="flow-card__eyebrow">Como funciona</p>
+        <ol class="steps">
+          <li [class.is-active]="showForm">
+            <strong>1. Crea tu perfil</strong>
+            <span>Nombre, telefono, edad y tecnica favorita.</span>
+          </li>
+          <li>
+            <strong>2. Protege tu acceso</strong>
+            <span>Confirma una contrasena antes de guardar.</span>
+          </li>
+          <li>
+            <strong>3. Bienvenida</strong>
+            <span>Queda listo tu ingreso al universo Leidy Deluxe.</span>
+          </li>
+        </ol>
+
+        <div class="steps-note">
+          <strong>Ritual de ingreso</strong>
+          <p>Una entrada breve, delicada y pensada para verse tan bien como se siente la marca.</p>
+        </div>
+      </article>
+
+      <section *ngIf="showForm" class="flow-card flow-card--form" id="form-anchor" aria-label="Formulario de registro">
+        <div *ngIf="telefonoDuplicado" class="status-banner status-banner--error" role="alert">
+          {{ errorTelefonoMsg }}
+        </div>
+
+        <app-clientas (back)="closeForm()" (saved)="onSaved($event)"></app-clientas>
+      </section>
+
+      <section *ngIf="showLogin" class="flow-card flow-card--form" id="login-anchor" aria-label="Ingreso de clienta">
+        <p class="flow-card__eyebrow">Vuelve a entrar</p>
+        <h2 class="panel-card__title">Tu perfil ya esta listo para reservar mas rapido.</h2>
+        <p class="flow-card__lead">
+          Ingresa con tu telefono y la contrasena que creaste en tu primer registro.
+        </p>
+
+        <form (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+          <label class="field">
+            <span class="field__label">Telefono</span>
+            <input
+              type="tel"
+              name="loginTelefono"
+              [(ngModel)]="loginTelefono"
+              required
+              minlength="7"
+              placeholder="Solo numeros o con espacios" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Contrasena</span>
+            <input
+              type="password"
+              name="loginPassword"
+              [(ngModel)]="loginPassword"
+              required
+              minlength="6"
+              autocomplete="current-password"
+              placeholder="Tu contrasena" />
+          </label>
+
+          <div *ngIf="loginError" class="status-banner status-banner--error" role="alert">
+            {{ loginError }}
+          </div>
+
+          <div class="password-card__actions">
+            <button type="button" class="ghost-action" (click)="closeLogin()">Cancelar</button>
+            <button class="primary-action" type="submit" [disabled]="loggingIn || !loginForm.valid">
+              {{ loggingIn ? 'Ingresando...' : 'Entrar' }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </ng-container>
+
+  <section *ngIf="showPassword" class="password-stage" aria-label="Crear contrasena">
+    <div class="password-stage__backdrop" aria-hidden="true"></div>
+
+    <div class="password-card">
+      <p class="password-card__eyebrow">Paso final</p>
+      <h2>Crea una contrase&ntilde;a segura</h2>
+      <p class="password-card__lead">
+        Usaremos esta contrase&ntilde;a para proteger tu perfil y agilizar tus proximas reservas.
+      </p>
+
+      <form (ngSubmit)="onSavePassword()" #pwdForm="ngForm" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field__label">Contrase&ntilde;a</span>
+          <input
+            type="password"
+            name="pwd1"
+            [(ngModel)]="password"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            placeholder="Minimo 6 caracteres" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Confirmar contrase&ntilde;a</span>
+          <input
+            type="password"
+            name="pwd2"
+            [(ngModel)]="password2"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            placeholder="Repite tu contrasena" />
+        </label>
+
+        <p
+          *ngIf="pwdForm.submitted || (password && password2)"
+          class="field-help"
+          [class.field-help--visible]="password && password2 && password !== password2">
+          Las contrase&ntilde;as no coinciden.
+        </p>
+
+        <div *ngIf="validationError" class="status-banner status-banner--error" role="alert">
+          {{ validationError }}
+        </div>
+
+        <div class="password-card__actions">
+          <button type="button" class="ghost-action" (click)="editProfile()">
+            Editar perfil
+          </button>
+
+          <button
+            class="primary-action primary-action--block"
+            type="submit"
+            [disabled]="savingPwd || !pwdForm.valid || password !== password2">
+            {{ savingPwd ? 'Guardando...' : 'Guardar perfil' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section *ngIf="showWelcome" class="welcome-stage" aria-label="Bienvenida">
+    <div class="welcome-card">
+      <p class="welcome-card__eyebrow">Registro completado</p>
+      <h2>Bienvenida a tu mundo Spa Nails</h2>
+      <p>{{ welcomeMessage }}</p>
+      <button class="primary-action" type="button" (click)="closeWelcome()">Continuar</button>
+    </div>
+  </section>
+</div>
