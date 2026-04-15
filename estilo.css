@@ -1,0 +1,75 @@
+body {
+  font-family: Arial, sans-serif;
+  background-image: url("./fonts/Fondo\ Principal.png"); /*Uso de imagen para fondo de pagina*/ 
+  background-size: cover;   /*espacio a ocupar de la imagen*/
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;}
+
+header {
+  font-family: cookie, cursive; /*uso de fuente de letra externa*/
+  font-size: 60px;
+  color: #333;
+  padding: 20px;
+  text-align: center;}
+
+header h1 {
+  margin-bottom: 0;
+  text-shadow: 8px 8px 10px rgba(8, 96, 42, 0.738); /*sombra para el titulo*/}
+
+header h3 {
+  margin-top: 0; /*margen superior*/
+  font-size: 30px;
+  color: #666666;}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;}
+
+.bienvenida {
+  background-color: rgba(202, 172, 202, 0.333);
+  padding: 10px;
+  border: 2px solid #ddd;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 5px;}
+
+.bienvenida h3 {
+  font-size: 23px;
+  margin-bottom: 5px;
+  text-align: center;}
+
+.bienvenida h4 {
+  font-size: 14px;
+  margin-bottom: 5px;
+  text-align: center;}
+
+.google-btn {   /*diseño de boton google*/
+  background-color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px; /*se vuelve redondo el boton*/
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);}
+
+.google-btn img {
+  width: 40px;
+  height: 40px;}
+
+.google-btn:hover {
+  background-color: #f2f2f2; /*efecto Hover,para cambiar de tono al pasar por encma*/}
+
+.btn-facebook {
+  background-color: #4267B2;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-bottom:15px;}
+
+.btn-facebook:hover {
+  background-color: #122a5a;}

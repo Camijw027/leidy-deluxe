@@ -1,0 +1,89 @@
+<section class="client-form">
+  <header class="client-form__header">
+    <p class="client-form__eyebrow">Paso 1</p>
+    <h3>Cu&eacute;ntanos de ti</h3>
+    <p>
+      Completa estos datos para personalizar la experiencia y agilizar tu primera reserva.
+    </p>
+  </header>
+
+  <form #clientaForm="ngForm" (ngSubmit)="continuar(clientaForm)" novalidate>
+    <div class="field-grid">
+      <label class="field field--full">
+        <span class="field__label">Nombre completo</span>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          required
+          minlength="2"
+          #nombre="ngModel"
+          [(ngModel)]="clientaService.selectedClienta.nombre"
+          placeholder="Ej. Laura Martinez" />
+        <small class="field__help" [class.field__help--error]="nombre.invalid && nombre.touched">
+          {{ nombre.invalid && nombre.touched ? 'Ingresa al menos 2 caracteres.' : 'Como quieres que te identifiquemos.' }}
+        </small>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Edad</span>
+        <input
+          id="edad"
+          type="number"
+          name="edad"
+          min="0"
+          #edad="ngModel"
+          [(ngModel)]="clientaService.selectedClienta.edad"
+          placeholder="Ej. 25" />
+        <small class="field__help" [class.field__help--error]="edad.invalid && edad.touched">
+          {{ edad.invalid && edad.touched ? 'La edad no puede ser negativa.' : 'Opcional, pero util para perfilar tu cita.' }}
+        </small>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Tel&eacute;fono</span>
+        <input
+          id="telefono"
+          type="tel"
+          name="telefono"
+          required
+          minlength="7"
+          #telefono="ngModel"
+          [(ngModel)]="clientaService.selectedClienta.telefono"
+          placeholder="Solo numeros o celular de contacto" />
+        <small class="field__help" [class.field__help--error]="telefono.invalid && telefono.touched">
+          {{ telefono.invalid && telefono.touched ? 'Ingresa un telefono valido.' : 'Lo usaremos para confirmar tus citas.' }}
+        </small>
+      </label>
+
+      <label class="field field--full">
+        <span class="field__label">T&eacute;cnica favorita</span>
+        <select
+          id="tecnica"
+          name="tecnicaFavorita"
+          required
+          #tecnica="ngModel"
+          [(ngModel)]="clientaService.selectedClienta.tecnicaFavorita">
+          <option [ngValue]="''" disabled>Selecciona una opcion</option>
+          <option value="Semipermanente">Semipermanente</option>
+          <option value="Acrilicas">Acrilicas</option>
+          <option value="Polygel">Polygel</option>
+          <option value="Press On">Press On</option>
+          <option value="Nail Art">Nail Art</option>
+        </select>
+        <small class="field__help" [class.field__help--error]="tecnica.invalid && tecnica.touched">
+          {{ tecnica.invalid && tecnica.touched ? 'Selecciona una tecnica.' : 'Esto nos ayuda a preparar mejor tu servicio.' }}
+        </small>
+      </label>
+    </div>
+
+    <div class="client-form__footer">
+      <button type="button" class="action action--subtle" (click)="backAndReset(clientaForm)">
+        Volver
+      </button>
+      <button type="submit" class="action action--primary" [disabled]="clientaForm.invalid">
+        Continuar al paso seguro
+      </button>
+    </div>
+  </form>
+</section>
