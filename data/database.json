@@ -1,0 +1,18 @@
+{
+  "clientas": [
+    {
+      "_id": "cf383877-5734-4679-b033-47248a092a77",
+      "nombre": "Laura Login",
+      "edad": 26,
+      "telefono": "3007778899",
+      "tecnicaFavorita": "Gel X",
+      "passwordHash": "b1fde522d89a93142147f009af48402d:f664720aafd6d8d137b04ee555f422e4a65d98f08a8c3bc3963f56da3145964a1888015a1b997b530c8d501f01885ec43b94536912d072a64aae4270344da4b5",
+      "createdAt": "2026-04-15T22:45:59.519Z",
+      "updatedAt": "2026-04-15T22:45:59.519Z"
+    }
+  ],
+  "metadata": {
+    "initializedAt": "2026-04-15T22:45:59.446Z",
+    "source": "local-json-db"
+  }
+}

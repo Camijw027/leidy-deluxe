@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.2",
+    "nodemon": "^3.1.10"
+  },
+  "name": "miapi",
+  "version": "1.0.0",
+  "description": "",
+  "main": "ApiSpa.js",
+  "scripts": {
+    "dev": "nodemon ApiSpa.js",
+    "start": "node ApiSpa.js",
+    "test": "echo \"Sin pruebas configuradas aun\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
